@@ -32,7 +32,7 @@ export function Membership() {
   } (${formatINR(totalPrice)}). Please share payment details to get started.`
 
   return (
-    <section id="membership" className="relative border-t border-border py-28 md:py-40">
+    <section id="membership" className="relative overflow-x-clip border-t border-border py-24 md:py-40">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
         <div className="mb-14 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div className="flex flex-col gap-6">
@@ -102,7 +102,7 @@ export function Membership() {
         </div>
 
         <div data-reveal="" className="mt-4 grid gap-px overflow-hidden rounded-sm border border-border bg-border md:grid-cols-12">
-          <div className="flex flex-col gap-6 bg-card p-8 md:col-span-7 md:p-10">
+          <div className="flex min-w-0 flex-col gap-6 bg-card p-5 sm:p-8 md:col-span-7 md:p-10">
             <label className="flex cursor-pointer items-center justify-between gap-6">
               <span className="flex flex-col gap-1">
                 <span className="flex flex-wrap items-baseline gap-3">
@@ -129,7 +129,7 @@ export function Membership() {
             </ul>
           </div>
 
-          <div className="flex flex-col justify-between gap-8 bg-background p-8 md:col-span-5 md:p-10">
+          <div className="flex min-w-0 flex-col justify-between gap-8 bg-background p-5 sm:p-8 md:col-span-5 md:p-10">
             <div className="flex flex-col gap-3" aria-live="polite">
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">Your selection</p>
               <div key={`${plan}-${pt}`} className="panel-in flex items-baseline justify-between gap-4">

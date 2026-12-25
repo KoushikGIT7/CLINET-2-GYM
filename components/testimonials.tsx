@@ -17,8 +17,8 @@ export function Testimonials() {
   }
 
   return (
-    <section aria-labelledby="testimonials-heading" className="border-t border-border bg-card py-28 md:py-40">
-      <div className="mx-auto flex max-w-7xl flex-col gap-14 px-5 md:px-8">
+    <section aria-labelledby="testimonials-heading" className="overflow-x-clip border-t border-border bg-card py-24 md:py-40">
+      <div className="mx-auto flex max-w-7xl flex-col gap-12 px-5 md:gap-14 md:px-8">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div className="flex flex-col gap-6">
             <Eyebrow>What our members say</Eyebrow>
@@ -52,16 +52,16 @@ export function Testimonials() {
         </div>
 
         <div className="grid gap-4 lg:grid-cols-5">
-          <Spotlight tilt className="rounded-md lg:col-span-3">
+          <Spotlight tilt className="min-w-0 rounded-md lg:col-span-3">
             <figure
               data-reveal=""
               data-reveal-dir="left"
-              className="flex h-full flex-col justify-between gap-10 rounded-md border border-border bg-background p-8 transition-colors duration-500 hover:border-primary/50 md:p-12"
+              className="flex h-full flex-col justify-between gap-8 rounded-md border border-border bg-background p-6 transition-colors duration-500 hover:border-primary/50 sm:gap-10 sm:p-8 md:p-12"
             >
-              <Quote className="size-10 text-primary" aria-hidden="true" />
+              <Quote className="size-8 text-primary sm:size-10" aria-hidden="true" />
               <blockquote
                 key={featured.name}
-                className="panel-in text-pretty font-display text-3xl uppercase leading-[1.05] text-foreground md:text-5xl"
+                className="panel-in text-pretty font-display text-2xl uppercase leading-[1.08] text-foreground sm:text-3xl md:text-5xl"
               >
                 &ldquo;{featured.quote}&rdquo;
               </blockquote>

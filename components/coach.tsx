@@ -14,7 +14,7 @@ export function Coach() {
   return (
     <section id="coaching" className="relative overflow-hidden border-t border-border py-28 md:py-40">
       <div className="mx-auto grid max-w-7xl items-center gap-16 px-5 md:px-8 lg:grid-cols-2">
-        <div className="relative order-2 lg:order-1">
+        <div className="relative order-2 mb-10 lg:order-1 lg:mb-0">
           <div data-reveal-curtain="" className="curtain relative aspect-[623/800] w-[82%] overflow-hidden rounded-md">
             <Image
               src="/images/real/coach-session.png"
@@ -31,7 +31,7 @@ export function Coach() {
           >
             <Image src="/images/real/boxing-bag.png" alt="The Power Life heavy bag in the boxing corner" fill sizes="20vw" className="object-cover" />
           </div>
-          <div data-reveal="" className="absolute top-6 -left-2 rounded-sm bg-primary px-4 py-3 text-primary-foreground shadow-[0_0_40px_var(--primary)] md:-left-6">
+          <div data-reveal="" className="absolute top-6 left-2 rounded-sm bg-primary px-4 py-3 text-primary-foreground shadow-[0_0_40px_var(--primary)] sm:-left-2 md:-left-6">
             <span className="block font-display text-3xl leading-none">1 : 1</span>
             <span className="text-[11px] font-semibold uppercase tracking-[0.2em]">Coaching</span>
           </div>

@@ -28,7 +28,7 @@ export function DisplayHeading({
     <Tag
       data-reveal-lines=""
       className={cn(
-        'font-display text-[clamp(2.75rem,7vw,6rem)] uppercase leading-[0.9] tracking-tight text-balance text-foreground',
+        'font-display text-[clamp(2.25rem,7vw,6rem)] uppercase leading-[0.9] tracking-tight text-balance text-foreground',
         className,
       )}
     >

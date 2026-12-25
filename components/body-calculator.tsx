@@ -75,9 +75,9 @@ export function BodyCalculator() {
   const marker = Math.min(100, Math.max(0, ((bmi - 15) / (35 - 15)) * 100))
 
   return (
-    <section aria-labelledby="calc-heading" className="border-t border-border py-28 md:py-36">
+    <section aria-labelledby="calc-heading" className="overflow-x-clip border-t border-border py-24 md:py-36">
       <div className="mx-auto grid max-w-7xl gap-12 px-5 md:px-8 lg:grid-cols-12">
-        <div className="flex flex-col gap-6 lg:col-span-4">
+        <div className="flex min-w-0 flex-col gap-6 lg:col-span-4">
           <Eyebrow>Know your numbers</Eyebrow>
           <div id="calc-heading">
             <DisplayHeading lines={['Body', 'calculator.']} />

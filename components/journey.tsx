@@ -42,16 +42,16 @@ export function Journey() {
               key={s.when}
               data-reveal=""
               style={{ '--reveal-delay': `${i * 100}ms` } as React.CSSProperties}
-              className="relative flex gap-8 pb-16 last:pb-0"
+              className="relative flex gap-5 pb-14 last:pb-0 sm:gap-8 sm:pb-16"
             >
               <span aria-hidden="true" className="relative mt-2 flex size-4 shrink-0 items-center justify-center">
                 <span className="pulse-ring absolute inset-0 rounded-full bg-primary" />
                 <span className="ring-glow relative size-3.5 rounded-full border-2 border-card bg-primary" />
               </span>
-              <div className="flex flex-col gap-3">
+              <div className="flex min-w-0 flex-col gap-3">
                 <p className="text-xs font-semibold uppercase tracking-[0.3em] text-primary">{s.when}</p>
-                <h3 className="font-display text-4xl uppercase leading-none text-foreground md:text-6xl">{s.title}</h3>
-                <p className="max-w-md text-lg leading-relaxed text-muted-foreground">{s.copy}</p>
+                <h3 className="font-display text-3xl uppercase leading-none text-foreground sm:text-4xl md:text-6xl">{s.title}</h3>
+                <p className="max-w-md text-base leading-relaxed text-muted-foreground sm:text-lg">{s.copy}</p>
               </div>
             </li>
           ))}

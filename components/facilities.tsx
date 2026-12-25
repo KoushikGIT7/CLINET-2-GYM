@@ -36,9 +36,9 @@ export function Facilities() {
   const [active, setActive] = useState(0)
 
   return (
-    <section id="facilities" className="relative border-t border-border bg-card py-28 md:py-40">
+    <section id="facilities" className="relative overflow-x-clip border-t border-border bg-card py-24 md:py-40">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
-        <div className="mb-16 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+        <div className="mb-12 flex flex-col gap-6 md:mb-16 md:flex-row md:items-end md:justify-between">
           <div className="flex flex-col gap-6">
             <Eyebrow>The floor</Eyebrow>
             <DisplayHeading lines={['Every tool.', 'No waiting.']} />
@@ -49,7 +49,7 @@ export function Facilities() {
         </div>
 
         <div className="grid gap-10 lg:grid-cols-12">
-          <ul className="flex flex-col lg:col-span-5" role="tablist" aria-label="Gym zones" aria-orientation="vertical">
+          <ul className="flex min-w-0 flex-col lg:col-span-5" role="tablist" aria-label="Gym zones" aria-orientation="vertical">
             {zones.map((zone, i) => {
               const on = i === active
               return (
@@ -62,13 +62,13 @@ export function Facilities() {
                     onMouseEnter={() => setActive(i)}
                     onFocus={() => setActive(i)}
                     onClick={() => setActive(i)}
-                    className="group flex w-full flex-col gap-3 py-7 text-left"
+                    className="group flex w-full flex-col gap-3 py-6 text-left md:py-7"
                   >
-                    <span className="flex items-center justify-between gap-6">
+                    <span className="flex items-center justify-between gap-4">
                       <span
                         className={cn(
-                          'font-display text-3xl uppercase tracking-wide transition-[color,transform] duration-500 ease-[var(--ease-out-expo)] md:text-4xl',
-                          on ? 'translate-x-3 text-foreground' : 'text-muted-foreground group-hover:text-foreground',
+                          'font-display text-2xl uppercase tracking-wide transition-[color,transform] duration-500 ease-[var(--ease-out-expo)] sm:text-3xl md:text-4xl',
+                          on ? 'translate-x-2 text-foreground sm:translate-x-3' : 'text-muted-foreground group-hover:text-foreground',
                         )}
                       >
                         {zone.name}

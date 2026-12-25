@@ -9,9 +9,9 @@ export function Visit() {
   const [mapLoaded, setMapLoaded] = useState(false)
 
   return (
-    <section id="visit" className="border-t border-border py-28 md:py-40">
+    <section id="visit" className="overflow-x-clip border-t border-border py-24 md:py-40">
       <div className="mx-auto grid max-w-7xl gap-12 px-5 md:px-8 lg:grid-cols-12">
-        <div className="flex flex-col gap-10 lg:col-span-5">
+        <div className="flex min-w-0 flex-col gap-10 lg:col-span-5">
           <div className="flex flex-col gap-6">
             <Eyebrow>Visit</Eyebrow>
             <DisplayHeading lines={['Up the', 'stairs.']} />

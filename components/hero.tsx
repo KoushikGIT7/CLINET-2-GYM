@@ -37,7 +37,7 @@ export function Hero() {
           Bresthwarpet &middot; Raichur
         </p>
 
-        <h1 className="font-display text-[clamp(3.5rem,12.5vw,11rem)] uppercase leading-[0.86] tracking-tight text-foreground">
+        <h1 className="font-display text-[clamp(2.75rem,12vw,11rem)] uppercase leading-[0.86] tracking-tight text-foreground">
           <span className="hero-line block overflow-hidden" style={{ '--d': '0.15s' } as React.CSSProperties}>
             <span>Built in</span>
           </span>

@@ -125,7 +125,7 @@ export function Trainers() {
                       </button>
                     </div>
 
-                    <div className="grid grid-cols-2 gap-2.5">
+                    <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                       <a
                         href={whatsappLink(
                           `Hi The Fit Garage, I'd like to train with ${trainer.name} (${trainer.role}). Can you share available slots?`,

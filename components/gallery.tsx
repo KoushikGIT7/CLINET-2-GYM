@@ -43,7 +43,7 @@ export function Gallery() {
   const current = index !== null ? items[index] : null
 
   return (
-    <section id="gallery" className="border-t border-border py-28 md:py-40">
+    <section id="gallery" className="overflow-x-clip border-t border-border py-24 md:py-40">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
         <div className="mb-12 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <div className="flex flex-col gap-6">

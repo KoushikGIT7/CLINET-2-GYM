@@ -43,7 +43,7 @@ export function GoalFinder() {
   const goal = goals[active]
 
   return (
-    <section aria-labelledby="goal-heading" className="border-t border-border py-28 md:py-36">
+    <section aria-labelledby="goal-heading" className="overflow-x-clip border-t border-border py-24 md:py-36">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
         <div className="flex flex-col gap-6">
           <Eyebrow>Your starting point</Eyebrow>
@@ -80,17 +80,17 @@ export function GoalFinder() {
             role="tabpanel"
             aria-labelledby={`goal-tab-${goal.id}`}
             key={goal.id}
-            className="panel-in grid gap-10 rounded-sm border border-border bg-card p-8 md:grid-cols-12 md:p-12"
+            className="panel-in grid gap-8 rounded-sm border border-border bg-card p-5 sm:gap-10 sm:p-8 md:grid-cols-12 md:p-12"
           >
-            <div className="flex flex-col gap-6 md:col-span-5">
-              <p className="font-display text-4xl uppercase leading-none text-foreground text-balance md:text-5xl">
+            <div className="flex min-w-0 flex-col gap-4 sm:gap-6 md:col-span-5">
+              <p className="font-display text-3xl uppercase leading-none text-foreground text-balance sm:text-4xl md:text-5xl">
                 {goal.headline}
               </p>
               <p className="text-sm uppercase tracking-[0.2em] text-muted-foreground">
                 Suggested: <span className="text-primary">{goal.program}</span>
               </p>
             </div>
-            <ol className="flex flex-col md:col-span-7">
+            <ol className="flex min-w-0 flex-col md:col-span-7">
               {goal.steps.map((step, i) => (
                 <li
                   key={step}
