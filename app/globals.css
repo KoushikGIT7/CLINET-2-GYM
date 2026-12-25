@@ -133,7 +133,7 @@ html.lenis body {
 /* Line mask reveal for display headings */
 .mask-line {
   display: block;
-  overflow: hidden;
+  overflow-y: clip;
   padding-bottom: 0.04em;
 }
 .mask-line > span {
@@ -363,6 +363,40 @@ html.lenis body {
   opacity: 0.08;
   mix-blend-mode: overlay;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Specular diagonal photo shine sweep */
+.photo-shine {
+  position: relative;
+  overflow: hidden;
+}
+.photo-shine::after {
+  content: '';
+  position: absolute;
+  inset: -20%;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 38%,
+    rgb(255 255 255 / 0.16) 48%,
+    rgb(255 255 255 / 0.34) 50%,
+    rgb(255 255 255 / 0.14) 52%,
+    transparent 62%
+  );
+  transform: translate3d(-120%, 0, 0);
+  animation: photo-shine-sweep 5.5s var(--ease-out-expo) infinite;
+}
+.photo-shine:hover::after {
+  animation-duration: 1.6s;
+}
+@keyframes photo-shine-sweep {
+  0% {
+    transform: translate3d(-120%, 0, 0);
+  }
+  38%,
+  100% {
+    transform: translate3d(120%, 0, 0);
+  }
 }
 
 /* Panel crossfade used by tabs and the facilities viewer */

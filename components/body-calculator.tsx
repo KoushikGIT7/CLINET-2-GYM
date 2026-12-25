@@ -80,7 +80,7 @@ export function BodyCalculator() {
         <div className="flex min-w-0 flex-col gap-6 lg:col-span-4">
           <Eyebrow>Know your numbers</Eyebrow>
           <div id="calc-heading">
-            <DisplayHeading lines={['Body', 'calculator.']} />
+            <DisplayHeading lines={['Body', 'calculator.']} className="lg:text-[clamp(2.5rem,4.2vw,4.5rem)]" />
           </div>
           <p data-reveal="" className="max-w-sm leading-relaxed text-muted-foreground">
             Drag the sliders for an estimate of your BMI and daily calories. Bring the numbers to your free trial and

@@ -1,7 +1,7 @@
 'use client'
 
 import Image from 'next/image'
-import { ArrowUpRight, Award, Clock, Ticket } from 'lucide-react'
+import { ArrowUpRight, Award, Clock, Crown, Ticket } from 'lucide-react'
 import { useState } from 'react'
 import { openLead } from '@/lib/lead'
 import { trainers, whatsappLink } from '@/lib/site'
@@ -55,6 +55,82 @@ export function Trainers() {
             </div>
           </div>
         </div>
+
+        <Spotlight tilt className="rounded-md">
+          <article
+            data-reveal=""
+            data-reveal-dir="scale"
+            className="group grid overflow-hidden rounded-md border border-primary/40 bg-background shadow-[0_0_50px_-24px_var(--primary)] md:grid-cols-12"
+          >
+            <div className="photo-shine relative aspect-[4/5] min-h-[20rem] overflow-hidden bg-card md:col-span-5 md:aspect-auto md:min-h-[28rem]">
+              <Image
+                src="/images/owner.jpg"
+                alt="Founder and Head Coach of The Fit Garage"
+                fill
+                sizes="(min-width: 768px) 40vw, 100vw"
+                className="object-cover object-top transition-transform duration-[1400ms] ease-[var(--ease-out-expo)] group-hover:scale-105"
+              />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background via-background/15 to-transparent md:bg-gradient-to-r md:from-transparent md:via-transparent md:to-background/60" />
+              <span className="absolute top-5 left-5 inline-flex items-center gap-1.5 rounded-full bg-primary px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-primary-foreground shadow-[0_0_24px_var(--primary)]">
+                <Crown className="size-3.5" aria-hidden="true" />
+                Founder &amp; Owner
+              </span>
+            </div>
+
+            <div className="flex min-w-0 flex-col justify-between gap-8 p-6 sm:p-8 md:col-span-7 md:p-12">
+              <div className="flex flex-col gap-4">
+                <p className="text-xs font-semibold uppercase tracking-[0.25em] text-primary">
+                  Lead from the front
+                </p>
+                <h3 className="font-display text-4xl uppercase leading-[0.92] text-foreground sm:text-5xl">
+                  Built on real discipline.
+                </h3>
+                <p className="max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+                  The Fit Garage was built to bring honest strength training, natural conditioning, and zero-ego
+                  coaching to Raichur. Every program on this floor is lived before it&apos;s taught.
+                </p>
+              </div>
+
+              <div className="flex flex-wrap gap-2">
+                {['Natural Physique', 'Strength & Conditioning', '1:1 Mentorship', 'Daily Floor Presence'].map(
+                  (tag) => (
+                    <span
+                      key={tag}
+                      className="rounded-sm border border-border bg-card px-3 py-1.5 text-xs font-medium uppercase tracking-[0.12em] text-foreground"
+                    >
+                      {tag}
+                    </span>
+                  ),
+                )}
+              </div>
+
+              <div className="flex flex-col gap-3 sm:flex-row">
+                <a
+                  href={whatsappLink(
+                    "Hi The Fit Garage, I'd like to connect with the Founder & Owner about personal training and membership.",
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-glow group/btn inline-flex h-12 items-center justify-center gap-2 rounded-sm bg-primary px-6 text-xs font-semibold uppercase tracking-[0.14em] text-primary-foreground"
+                >
+                  Train with the Founder
+                  <ArrowUpRight
+                    className="size-4 transition-transform duration-300 group-hover/btn:rotate-45"
+                    aria-hidden="true"
+                  />
+                </a>
+                <button
+                  type="button"
+                  onClick={() => openLead('founder-spotlight')}
+                  className="inline-flex h-12 items-center justify-center gap-2 rounded-sm border border-border px-6 text-xs font-semibold uppercase tracking-[0.14em] text-foreground transition-colors hover:border-primary hover:text-primary"
+                >
+                  <Ticket className="size-4" aria-hidden="true" />
+                  Book free trial
+                </button>
+              </div>
+            </div>
+          </article>
+        </Spotlight>
 
         <div className="grid gap-6 md:grid-cols-3">
           {visible.map((trainer, i) => {
