@@ -98,13 +98,21 @@ html.lenis body {
   transition-delay: var(--reveal-delay, 0ms);
   will-change: opacity, transform;
 }
-[data-reveal][data-reveal-dir='left'] {
-  transform: translate3d(-2.5rem, 0, 0);
+[data-reveal]:not([data-reveal='visible'])[data-reveal-dir='left'] {
+  transform: translate3d(0, 1.5rem, 0);
 }
-[data-reveal][data-reveal-dir='right'] {
-  transform: translate3d(2.5rem, 0, 0);
+[data-reveal]:not([data-reveal='visible'])[data-reveal-dir='right'] {
+  transform: translate3d(0, 1.5rem, 0);
 }
-[data-reveal][data-reveal-dir='scale'] {
+@media (min-width: 768px) {
+  [data-reveal]:not([data-reveal='visible'])[data-reveal-dir='left'] {
+    transform: translate3d(-2.5rem, 0, 0);
+  }
+  [data-reveal]:not([data-reveal='visible'])[data-reveal-dir='right'] {
+    transform: translate3d(2.5rem, 0, 0);
+  }
+}
+[data-reveal]:not([data-reveal='visible'])[data-reveal-dir='scale'] {
   transform: translate3d(0, 1.5rem, 0) scale(0.94);
 }
 [data-reveal='visible'] {
