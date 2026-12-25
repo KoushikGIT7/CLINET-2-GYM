@@ -52,7 +52,23 @@ export function RevealObserver() {
       })
     }
 
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+    const updateScrollShifts = () => {
+      if (reduceMotion) return
+      const vh = window.innerHeight || 1
+      const center = vh / 2
+      document.querySelectorAll<HTMLElement>('[data-scroll-shift]').forEach((el) => {
+        const rect = el.getBoundingClientRect()
+        if (rect.bottom < -120 || rect.top > vh + 120) return
+        const elCenter = rect.top + rect.height / 2
+        const normalized = Math.max(-1, Math.min(1, (elCenter - center) / (vh * 0.75)))
+        el.style.setProperty('--sy', normalized.toFixed(3))
+      })
+    }
+
     observeAll()
+    updateScrollShifts()
 
     let raf = 0
     const onScrollOrResize = () => {
@@ -60,6 +76,7 @@ export function RevealObserver() {
       raf = window.requestAnimationFrame(() => {
         raf = 0
         revealInOrAboveView()
+        updateScrollShifts()
       })
     }
 

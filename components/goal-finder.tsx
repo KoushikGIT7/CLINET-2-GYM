@@ -4,6 +4,7 @@ import { ArrowUpRight } from 'lucide-react'
 import { useState } from 'react'
 import { whatsappLink } from '@/lib/site'
 import { cn } from '@/lib/utils'
+import { Spotlight } from './fx'
 import { DisplayHeading, Eyebrow } from './section-heading'
 
 const goals = [
@@ -62,10 +63,10 @@ export function GoalFinder() {
               aria-controls="goal-panel"
               onClick={() => setActive(i)}
               className={cn(
-                'h-12 rounded-full border px-6 text-sm font-semibold uppercase tracking-[0.14em] transition-[background-color,color,border-color,box-shadow] duration-500',
+                'h-12 rounded-full border px-6 text-sm font-semibold uppercase tracking-[0.14em] transition-[background-color,color,border-color,box-shadow,transform] duration-500 active:scale-95',
                 i === active
-                  ? 'btn-glow border-primary bg-primary text-primary-foreground'
-                  : 'border-border text-muted-foreground hover:border-foreground hover:text-foreground',
+                  ? 'btn-glow -translate-y-0.5 border-primary bg-primary text-primary-foreground'
+                  : 'border-border text-muted-foreground hover:-translate-y-0.5 hover:border-foreground hover:text-foreground',
               )}
             >
               {g.label}
@@ -73,43 +74,45 @@ export function GoalFinder() {
           ))}
         </div>
 
-        <div
-          id="goal-panel"
-          role="tabpanel"
-          aria-labelledby={`goal-tab-${goal.id}`}
-          key={goal.id}
-          className="panel-in mt-10 grid gap-10 rounded-sm border border-border bg-card p-8 md:grid-cols-12 md:p-12"
-        >
-          <div className="flex flex-col gap-6 md:col-span-5">
-            <p className="font-display text-4xl uppercase leading-none text-foreground text-balance md:text-5xl">
-              {goal.headline}
-            </p>
-            <p className="text-sm uppercase tracking-[0.2em] text-muted-foreground">
-              Suggested: <span className="text-primary">{goal.program}</span>
-            </p>
-          </div>
-          <ol className="flex flex-col md:col-span-7">
-            {goal.steps.map((step, i) => (
-              <li
-                key={step}
-                className="panel-in flex items-center gap-5 border-b border-border py-4 last:border-b-0"
-                style={{ animationDelay: `${120 + i * 70}ms` }}
-              >
-                <span className="font-display text-lg text-primary">{String(i + 1).padStart(2, '0')}</span>
-                <span className="text-lg text-foreground">{step}</span>
-              </li>
-            ))}
-          </ol>
-          <a
-            href={whatsappLink(`Hi The Fit Garage, my goal is to ${goal.label.toLowerCase()}. Can you suggest a plan?`)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-glow group inline-flex h-14 items-center justify-center gap-3 rounded-sm bg-primary px-8 text-sm font-semibold uppercase tracking-[0.14em] text-primary-foreground hover:-translate-y-0.5 md:col-span-12 md:justify-self-start"
+        <Spotlight className="mt-10 rounded-sm">
+          <div
+            id="goal-panel"
+            role="tabpanel"
+            aria-labelledby={`goal-tab-${goal.id}`}
+            key={goal.id}
+            className="panel-in grid gap-10 rounded-sm border border-border bg-card p-8 md:grid-cols-12 md:p-12"
           >
-            Get this plan on WhatsApp
-            <ArrowUpRight className="size-4 transition-transform duration-500 group-hover:rotate-45" aria-hidden="true" />
-          </a>
-        </div>
+            <div className="flex flex-col gap-6 md:col-span-5">
+              <p className="font-display text-4xl uppercase leading-none text-foreground text-balance md:text-5xl">
+                {goal.headline}
+              </p>
+              <p className="text-sm uppercase tracking-[0.2em] text-muted-foreground">
+                Suggested: <span className="text-primary">{goal.program}</span>
+              </p>
+            </div>
+            <ol className="flex flex-col md:col-span-7">
+              {goal.steps.map((step, i) => (
+                <li
+                  key={step}
+                  className="panel-in flex items-center gap-5 border-b border-border py-4 transition-transform duration-300 ease-[var(--ease-out-expo)] hover:translate-x-1.5 last:border-b-0"
+                  style={{ animationDelay: `${120 + i * 70}ms` }}
+                >
+                  <span className="font-display text-lg text-primary">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="text-lg text-foreground">{step}</span>
+                </li>
+              ))}
+            </ol>
+            <a
+              href={whatsappLink(`Hi The Fit Garage, my goal is to ${goal.label.toLowerCase()}. Can you suggest a plan?`)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-glow group inline-flex h-14 items-center justify-center gap-3 rounded-sm bg-primary px-8 text-sm font-semibold uppercase tracking-[0.14em] text-primary-foreground hover:-translate-y-0.5 md:col-span-12 md:justify-self-start"
+            >
+              Get this plan on WhatsApp
+              <ArrowUpRight className="size-4 transition-transform duration-500 group-hover:rotate-45" aria-hidden="true" />
+            </a>
+          </div>
+        </Spotlight>
       </div>
     </section>
   )

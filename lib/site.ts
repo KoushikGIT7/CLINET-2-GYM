@@ -106,3 +106,39 @@ export const testimonials = [
     quote: 'Clean floor, real equipment and no waiting for racks. At 45 I feel stronger than I did at 30.',
   },
 ] as const
+
+export const trainers = [
+  {
+    name: 'Vikram Reddy',
+    role: 'Head Strength Coach',
+    category: 'Strength',
+    experience: '8+ yrs',
+    src: '/images/real/coach-trapbar.png',
+    alt: 'Coach Vikram setting up on a loaded trap bar',
+    bio: 'Teaches squat, bench, and deadlift mechanics from day one so beginners lift safely and lifters hit new PRs.',
+    specialties: ['Barbell Strength', 'Form Correction', 'Powerlifting'],
+    availability: 'Morning & Evening',
+  },
+  {
+    name: 'Imran Khan',
+    role: 'Fat Loss & Conditioning',
+    category: 'Fat loss',
+    experience: '6+ yrs',
+    src: '/images/coaching.jpg',
+    alt: 'Coach Imran guiding a conditioning session',
+    bio: 'Combines heavy compound lifts with turf sleds, boxing rounds, and realistic home-food nutrition targets.',
+    specialties: ['Fat Loss', 'Turf & Boxing', 'Metabolic HIIT'],
+    availability: 'Morning & Evening',
+  },
+  {
+    name: 'Meera Nair',
+    role: 'Hypertrophy & Mobility',
+    category: 'Hypertrophy',
+    experience: '5+ yrs',
+    src: '/images/real/coach-session.png',
+    alt: 'Coach Meera checking in with a member between bench sets',
+    bio: 'Builds sustainable muscle-building splits and posture-first mobility plans tailored around work schedules.',
+    specialties: ['Muscle Gain', 'Body Recomp', 'Mobility'],
+    availability: 'Evening & Weekend',
+  },
+] as const

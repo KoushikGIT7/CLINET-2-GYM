@@ -50,15 +50,18 @@ export function Membership() {
             const on = i === plan
             const perMonth = Math.round(p.price / p.months)
             return (
-              <Spotlight key={p.label} className="rounded-sm">
+              <Spotlight key={p.label} tilt className="rounded-sm">
                 <button
                   type="button"
                   role="radio"
                   aria-checked={on}
                   onClick={() => setPlan(i)}
+                  data-reveal=""
+                  data-reveal-dir="scale"
+                  style={{ '--reveal-delay': `${i * 75}ms` } as React.CSSProperties}
                   className={cn(
-                    'flex h-full w-full flex-col justify-between gap-8 rounded-sm border p-7 text-left transition-[border-color,box-shadow,transform] duration-500 ease-[var(--ease-out-expo)]',
-                    on ? 'ring-glow -translate-y-1 border-primary' : 'border-border hover:border-muted-foreground',
+                    'flex h-full w-full flex-col justify-between gap-8 rounded-sm border p-7 text-left transition-[border-color,box-shadow,transform] duration-500 ease-[var(--ease-out-expo)] active:scale-[0.985]',
+                    on ? 'ring-glow -translate-y-1 border-primary' : 'border-border hover:-translate-y-0.5 hover:border-muted-foreground',
                   )}
                 >
                   <span className="flex items-center justify-between">

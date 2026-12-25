@@ -21,7 +21,12 @@ export function Reviews() {
         <h2 id="reviews-heading" className="sr-only">
           Google reviews
         </h2>
-        <p data-reveal="" className="text-glow font-display text-[clamp(8rem,30vw,22rem)] leading-[0.8] text-foreground">
+        <p
+          data-reveal=""
+          data-reveal-dir="scale"
+          data-scroll-shift=""
+          className="text-glow scroll-drift-y font-display text-[clamp(8rem,30vw,22rem)] leading-[0.8] text-foreground"
+        >
           <CountUp to={site.rating} decimals={1} />
         </p>
         <div data-reveal="" className="flex items-center gap-2" aria-label={`${site.rating} out of 5 stars`}>

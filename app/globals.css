@@ -96,10 +96,36 @@ html.lenis body {
   transition-delay: var(--reveal-delay, 0ms);
   will-change: opacity, transform;
 }
+[data-reveal][data-reveal-dir='left'] {
+  transform: translate3d(-2.5rem, 0, 0);
+}
+[data-reveal][data-reveal-dir='right'] {
+  transform: translate3d(2.5rem, 0, 0);
+}
+[data-reveal][data-reveal-dir='scale'] {
+  transform: translate3d(0, 1.5rem, 0) scale(0.94);
+}
 [data-reveal='visible'] {
   opacity: 1;
   transform: none;
   will-change: auto;
+}
+
+/* Scroll-linked parallax & drift driven by --sy (-1..1) from RevealObserver */
+.scroll-drift-y {
+  transform: translate3d(0, calc(var(--sy, 0) * -22px), 0);
+  transition: transform 0.12s linear;
+  will-change: transform;
+}
+.scroll-drift-y-slow {
+  transform: translate3d(0, calc(var(--sy, 0) * 18px), 0);
+  transition: transform 0.12s linear;
+  will-change: transform;
+}
+.scroll-drift-x {
+  transform: translate3d(calc(var(--sy, 0) * -36px), 0, 0);
+  transition: transform 0.12s linear;
+  will-change: transform;
 }
 
 /* Line mask reveal for display headings */
@@ -299,6 +325,14 @@ html.lenis body {
 .spotlight {
   position: relative;
   isolation: isolate;
+}
+.spotlight[data-tilt='true'] {
+  transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.5s var(--ease-out-expo);
+  will-change: transform;
+}
+.spotlight[data-tilt='true']:hover {
+  transition: transform 0.14s ease-out;
 }
 .spotlight::before {
   content: '';

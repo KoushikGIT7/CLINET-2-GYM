@@ -48,14 +48,19 @@ export function Programs() {
       <div className="mx-auto max-w-7xl px-5 pb-28 md:px-8 md:pb-40">
         <div className="grid gap-px overflow-hidden rounded-sm border border-border bg-border md:grid-cols-2">
           {programs.map((p, i) => (
-            <Spotlight key={p.name} className="bg-background">
+            <Spotlight key={p.name} tilt className="bg-background">
               <article
                 data-reveal=""
+                data-reveal-dir={i % 2 === 0 ? 'left' : 'right'}
                 style={{ '--reveal-delay': `${i * 80}ms` } as React.CSSProperties}
-                className="flex h-full flex-col gap-6 p-8 md:p-12"
+                className="group/card flex h-full flex-col gap-6 p-8 transition-transform duration-500 ease-[var(--ease-out-expo)] md:p-12"
               >
-                <p className="text-xs font-semibold uppercase tracking-[0.3em] text-primary">{p.tag}</p>
-                <h3 className="font-display text-4xl uppercase leading-none text-foreground md:text-5xl">{p.name}</h3>
+                <p className="text-xs font-semibold uppercase tracking-[0.3em] text-primary transition-transform duration-500 group-hover/card:translate-x-1">
+                  {p.tag}
+                </p>
+                <h3 className="font-display text-4xl uppercase leading-none text-foreground transition-transform duration-500 group-hover/card:translate-x-1 md:text-5xl">
+                  {p.name}
+                </h3>
                 <p className="max-w-md leading-relaxed text-muted-foreground">{p.copy}</p>
                 <a
                   href={whatsappLink(`Hi The Fit Garage, I'd like to know more about ${p.name}.`)}

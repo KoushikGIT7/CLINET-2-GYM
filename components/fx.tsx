@@ -3,19 +3,41 @@
 import { useEffect, useRef, useState } from 'react'
 import { cn } from '@/lib/utils'
 
-/** Tracks the pointer inside the element via CSS variables, no React re-renders. */
-export function Spotlight({ className, children }: { className?: string; children: React.ReactNode }) {
+/** Tracks the pointer inside the element via CSS variables, with optional 3D tilt and no React re-renders. */
+export function Spotlight({
+  className,
+  tilt = false,
+  children,
+}: {
+  className?: string
+  tilt?: boolean
+  children: React.ReactNode
+}) {
   const ref = useRef<HTMLDivElement>(null)
   return (
     <div
       ref={ref}
+      data-tilt={tilt ? 'true' : undefined}
       className={cn('spotlight', className)}
       onPointerMove={(e) => {
         const el = ref.current
         if (!el) return
         const r = el.getBoundingClientRect()
-        el.style.setProperty('--mx', `${e.clientX - r.left}px`)
-        el.style.setProperty('--my', `${e.clientY - r.top}px`)
+        const x = e.clientX - r.left
+        const y = e.clientY - r.top
+        el.style.setProperty('--mx', `${x}px`)
+        el.style.setProperty('--my', `${y}px`)
+        if (tilt && e.pointerType !== 'touch' && r.width > 0 && r.height > 0) {
+          const nx = (x / r.width - 0.5) * 2
+          const ny = (y / r.height - 0.5) * 2
+          el.style.setProperty('--rx', `${(-ny * 4).toFixed(2)}deg`)
+          el.style.setProperty('--ry', `${(nx * 4).toFixed(2)}deg`)
+        }
+      }}
+      onPointerLeave={() => {
+        if (!tilt || !ref.current) return
+        ref.current.style.setProperty('--rx', '0deg')
+        ref.current.style.setProperty('--ry', '0deg')
       }}
     >
       {children}

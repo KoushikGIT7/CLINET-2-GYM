@@ -19,6 +19,7 @@ import { SiteFooter, WhatsAppButton } from '@/components/site-footer'
 import { SiteHeader } from '@/components/site-header'
 import { SmoothScroll } from '@/components/smooth-scroll'
 import { Testimonials } from '@/components/testimonials'
+import { Trainers } from '@/components/trainers'
 import { Transformations } from '@/components/transformations'
 import { Visit } from '@/components/visit'
 
@@ -38,6 +39,7 @@ export default function Page() {
         <Facilities />
         <Programs />
         <Coach />
+        <Trainers />
         <GoalFinder />
         <Journey />
         <Membership />
